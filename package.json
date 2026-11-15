@@ -1,46 +1,70 @@
 {
 	"name": "lavacord",
-	"version": "3.1.1",
+	"version": "3.1.2",
 	"description": "A simple by design lavalink wrapper made for any discord library.",
 	"main": "./dist/cjs/index.cjs",
 	"module": "./dist/esm/index.mjs",
 	"types": "./dist/cjs/index.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/cjs/index.d.ts",
-			"require": "./dist/cjs/index.cjs",
-			"import": "./dist/esm/index.mjs",
-			"default": "./dist/cjs/index.cjs"
+			"import": {
+				"types": "./dist/esm/index.d.mts",
+				"default": "./dist/esm/index.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/index.d.ts",
+				"default": "./dist/cjs/index.cjs"
+			}
 		},
 		"./cloudstorm": {
-			"types": "./dist/cjs/wrappers/cloudstorm.d.ts",
-			"require": "./dist/cjs/wrappers/cloudstorm.cjs",
-			"import": "./dist/esm/wrappers/cloudstorm.mjs",
-			"default": "./dist/cjs/wrappers/cloudstorm.cjs"
+			"import": {
+				"types": "./dist/esm/wrappers/cloudstorm.d.mts",
+				"default": "./dist/esm/wrappers/cloudstorm.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/wrappers/cloudstorm.d.ts",
+				"default": "./dist/cjs/wrappers/cloudstorm.cjs"
+			}
 		},
 		"./detritus": {
-			"types": "./dist/cjs/wrappers/detritus.d.ts",
-			"require": "./dist/cjs/wrappers/detritus.cjs",
-			"import": "./dist/esm/wrappers/detritus.mjs",
-			"default": "./dist/cjs/wrappers/detritus.cjs"
+			"import": {
+				"types": "./dist/esm/wrappers/detritus.d.mts",
+				"default": "./dist/esm/wrappers/detritus.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/wrappers/detritus.d.ts",
+				"default": "./dist/cjs/wrappers/detritus.cjs"
+			}
 		},
 		"./discord.js": {
-			"types": "./dist/cjs/wrappers/discord.js.d.ts",
-			"require": "./dist/cjs/wrappers/discord.js.cjs",
-			"import": "./dist/esm/wrappers/discord.js.mjs",
-			"default": "./dist/cjs/wrappers/discord.js.cjs"
+			"import": {
+				"types": "./dist/esm/wrappers/discord.js.d.mts",
+				"default": "./dist/esm/wrappers/discord.js.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/wrappers/discord.js.d.ts",
+				"default": "./dist/cjs/wrappers/discord.js.cjs"
+			}
 		},
 		"./eris": {
-			"types": "./dist/cjs/wrappers/eris.d.ts",
-			"require": "./dist/cjs/wrappers/eris.cjs",
-			"import": "./dist/esm/wrappers/eris.mjs",
-			"default": "./dist/cjs/wrappers/eris.cjs"
+			"import": {
+				"types": "./dist/esm/wrappers/eris.d.mts",
+				"default": "./dist/esm/wrappers/eris.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/wrappers/eris.d.ts",
+				"default": "./dist/cjs/wrappers/eris.cjs"
+			}
 		},
 		"./oceanic": {
-			"types": "./dist/cjs/wrappers/oceanic.d.ts",
-			"require": "./dist/cjs/wrappers/oceanic.cjs",
-			"import": "./dist/esm/wrappers/oceanic.mjs",
-			"default": "./dist/cjs/wrappers/oceanic.cjs"
+			"import": {
+				"types": "./dist/esm/wrappers/oceanic.d.mts",
+				"default": "./dist/esm/wrappers/oceanic.mjs"
+			},
+			"require": {
+				"types": "./dist/cjs/wrappers/oceanic.d.ts",
+				"default": "./dist/cjs/wrappers/oceanic.cjs"
+			}
 		}
 	},
 	"scripts": {
@@ -51,9 +75,7 @@
 		"test": "eslint . -c eslint.config.mjs",
 		"typecheck": "tsc -p tsconfig.json --noEmit",
 		"docs": "typedoc --options typedoc.json --plugin typedoc-github-theme",
-		"prepack": "yarn build && yarn prepack:cjs && yarn prepack:esm",
-		"prepack:cjs": "rollup-type-bundler -d dist/cjs --output-typings-file-extension .cts",
-		"prepack:esm": "rollup-type-bundler -d dist/esm -t .mts"
+		"prepack": "yarn build"
 	},
 	"repository": {
 		"type": "git",
@@ -89,7 +111,6 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@favware/rollup-type-bundler": "^4.0.0",
 		"@types/node": "^25.4.0",
 		"esbuild-plugin-file-path-extensions": "^2.1.4",
 		"esbuild-plugin-version-injector": "^1.2.1",
